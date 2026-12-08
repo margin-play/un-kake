@@ -1,0 +1,31 @@
+---
+import { getEntry, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+const service = await getEntry("pages", "service");
+
+if (!service) {
+  throw new Error(
+    "Missing content entry: 'service.md' or 'service.mdx' in 'src/content/pages/'"
+  );
+}
+
+const { Content } = await render(service);
+---
+
+<Layout
+  title={`${service.data.title} | ${config.site.title}`}
+  description={service.data.description}
+  ogImage={service.data.ogImage}
+  canonicalURL={service.data.canonicalURL}
+>
+  <Header />
+  <Main pageTitle={service.data.title} class="app-prose">
+    <Content />
+  </Main>
+  <Footer />
+</Layout>
