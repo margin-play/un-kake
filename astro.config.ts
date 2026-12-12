@@ -31,7 +31,7 @@ export default defineConfig({
         config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
     }),
     inlineTocDeprecation(),
-  ]
+  ],
   i18n: {
     locales: ["ja", "en"],
     defaultLocale: "ja",
